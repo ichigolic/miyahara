@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="light">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>宮原眼科 MIYAHARA - 跨越時空的味覺饗宴</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=Work+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-25..0"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#9e2016",
+                        "primary-container": "#c0392b",
+                        "secondary": "#735c00",
+                        "secondary-container": "#fed65b",
+                        "tertiary": "#664b46",
+                        "tertiary-container": "#81635e",
+                        "surface": "#fff8ef",
+                        "surface-bright": "#fff8ef",
+                        "surface-dim": "#e1d9cb",
+                        "background": "#fff8ef",
+                        "on-background": "#1e1b13",
+                        "on-surface": "#1e1b13",
+                        "on-surface-variant": "#59413d",
+                        "outline": "#8d706c",
+                        "outline-variant": "#e1bfb9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#fbf3e4",
+                        "surface-container": "#f5edde",
+                        "surface-container-high": "#efe7d9",
+                        "surface-container-highest": "#e9e2d3",
+                        "secondary-fixed": "#ffe088",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-secondary-fixed": "#241a00",
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "margin": "40px",
+                        "container-max": "1200px",
+                        "section-gap": "80px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Work Sans"],
+                        "headline-md": ["Noto Serif"],
+                        "body-lg": ["Work Sans"],
+                        "label-caps": ["Noto Serif"],
+                        "headline-lg": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "letterSpacing": "0em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "label-caps": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.15em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(30, 27, 19, 0.4), rgba(30, 27, 19, 0.8));
+        }
+
+        .heritage-divider {
+            background-image: radial-gradient(circle, #c0392b 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .smooth-transition {
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+
+        .section-hidden {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .section-visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        body {
+            min-height: 100vh;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #fff8ef;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #9e2016;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c0392b;
+        }
+
+        .card-frame {
+            position: relative;
+            padding: 1px;
+        }
+
+        .card-frame::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1px solid #735c00;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary/10">
+    <!-- TopAppBar -->
+    <header
+        class="fixed w-full top-0 z-50 bg-orange-50/90 dark:bg-stone-900/90 backdrop-blur-md border-b border-red-900/10 shadow-sm">
+        <div class="max-w-[1200px] mx-auto flex justify-between items-center px-6 py-4 w-full">
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-red-800 dark:text-red-500 cursor-pointer md:hidden"
+                    id="mobile-menu-btn">menu</span>
+                <h1 class="text-2xl font-serif text-red-700 dark:text-red-500 tracking-tighter">宮原眼科 MIYAHARA</h1>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 font-serif tracking-widest uppercase text-sm font-bold"
+                id="main-nav">
+                <a class="nav-link text-yellow-600 border-b-2 border-yellow-600 pb-1 cursor-pointer"
+                    data-page="home">首頁</a>
+                <a class="nav-link text-red-900 hover:text-yellow-600 transition-colors cursor-pointer"
+                    data-page="menu">美味菜單</a>
+                <a class="nav-link text-red-900 hover:text-yellow-600 transition-colors cursor-pointer"
+                    data-page="story">品牌故事</a>
+                <a class="nav-link text-red-900 hover:text-yellow-600 transition-colors cursor-pointer"
+                    data-page="info">店面資訊</a>
+            </nav>
+            <div class="flex items-center gap-4">
+                <span
+                    class="material-symbols-outlined text-red-800 dark:text-red-500 cursor-pointer">shopping_bag</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav" class="fixed inset-0 z-[60] bg-black/50 hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute left-0 top-0 h-full w-72 bg-surface shadow-2xl flex flex-col p-8 transform -translate-x-full transition-transform duration-300"
+            id="mobile-nav-panel">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-xl font-serif text-red-800 tracking-widest">MENU</h2>
+                <span class="material-symbols-outlined cursor-pointer text-red-800" id="close-mobile-menu">close</span>
+            </div>
+            <nav class="flex flex-col gap-8 font-serif tracking-[0.2em] text-xl uppercase">
+                <a class="nav-link-mobile cursor-pointer border-l-4 border-transparent pl-4 hover:border-red-800 hover:text-red-800 transition-all"
+                    data-page="home">首頁</a>
+                <a class="nav-link-mobile cursor-pointer border-l-4 border-transparent pl-4 hover:border-red-800 hover:text-red-800 transition-all"
+                    data-page="menu">美味菜單</a>
+                <a class="nav-link-mobile cursor-pointer border-l-4 border-transparent pl-4 hover:border-red-800 hover:text-red-800 transition-all"
+                    data-page="story">品牌故事</a>
+                <a class="nav-link-mobile cursor-pointer border-l-4 border-transparent pl-4 hover:border-red-800 hover:text-red-800 transition-all"
+                    data-page="info">店面資訊</a>
+            </nav>
+            <div class="mt-auto border-t border-red-900/10 pt-8">
+                <p class="text-xs text-stone-500 tracking-widest uppercase mb-4">Follow Us</p>
+                <div class="flex gap-4 text-red-800">
+                    <span class="material-symbols-outlined">language</span>
+                    <span class="material-symbols-outlined">share</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Root -->
+    <main class="pt-20">
+
+        <!-- PAGE: HOME -->
+        <div id="page-home" class="smooth-transition section-visible">
+            <!-- Hero Section -->
+            <section class="relative h-[751px] w-full overflow-hidden flex items-center justify-center">
+                <div class="absolute inset-0 z-0">
+                    <img class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuARZOooRb1u6setQQqzjTVWVQeZMhk_mdGRGMsMmMmmrqZyemIbIehZu6FRns8hg9J8-kAeTqsOczwVht67twyCvKK_kcN7vuJ73Jt8HmVVSvaLEOE1WydmfM1vmAHJEKAEiXp9arQitG4uou2gRJRulHCuR8XNQkUMajxt8zlSM37YSR5Rtmk3NfEjM9bA_Xc2UrWJyXaAmNUdmeRaiS5O_AuRCxvIj5blWGlH4iRxuECN1qzaw0TI0yiXaBpFCeoysar0DviMs7IR" />
+                    <div class="absolute inset-0 hero-gradient"></div>
+                </div>
+                <div class="relative z-10 text-center px-6 max-w-4xl">
+                    <h2 class="font-headline-lg text-white mb-6">跨越時空的味覺饗宴</h2>
+                    <p class="font-body-lg text-white/90 mb-10 max-w-2xl mx-auto">
+                        在歷史悠久的紅磚建築中，我們將古老的靈魂注入現代的精緻甜點。不僅是一場盛宴，更是一次穿越台中文化底蘊的深度旅行。
+                    </p>
+                    <div class="flex flex-col md:flex-row gap-6 justify-center">
+                        <button
+                            class="bg-primary text-secondary-container px-8 py-4 font-label-caps border border-secondary-container/30 shadow-lg hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                            立即訂位 <span class="material-symbols-outlined text-lg">calendar_month</span>
+                        </button>
+                        <button onclick="switchPage('menu')"
+                            class="bg-transparent text-white px-8 py-4 font-label-caps border border-white/50 hover:bg-white/10 transition-all">
+                            探索菜單
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <!-- Bento Grid: Heritage & Features -->
+            <section class="max-w-[1200px] mx-auto px-6 py-section-gap">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 h-full">
+                    <div
+                        class="md:col-span-7 relative group overflow-hidden bg-surface-container border border-outline-variant p-1">
+                        <div class="h-[500px] overflow-hidden">
+                            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOknJRCRucXm-NDlDqpzjQup9osbx_IdMOi_7BwZpxCEP6csEUDgfkjUpmaZcT5aUsE-J-Q4MRMgjFS6r47iEYIX4aYO8Jp_XRmnLlbjYzml5rK9QTFPUbqg489gUgJi6nhqo6QvS4QZlC5_3ClTXJQtEWXsx5A9sx5D119VqIvgb-5nvJMJfjoFHjoN8bi7a_bRKZqWovqREZvCQ-AfPi4DjHrHTj8DcKLLSADcceXFumjb-9bHUx4HebTbC_c5kFHJRq3U9IVyhj" />
+                        </div>
+                        <div class="p-8">
+                            <h3 class="font-headline-md text-primary mb-4">眼科醫生的奇幻圖書館</h3>
+                            <p class="font-body-md text-on-surface-variant mb-6">
+                                走進這裡，彷彿置身於哈利波特的魔法圖書館。高聳入雲的木質書架，裝載的不是書籍，而是工匠精神淬鍊出的點心藝術。
+                            </p>
+                            <a class="font-label-caps text-secondary flex items-center gap-2 hover:gap-4 transition-all cursor-pointer"
+                                onclick="switchPage('story')">
+                                品牌傳承 <span class="material-symbols-outlined">arrow_right_alt</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="md:col-span-5 flex flex-col gap-8">
+                        <div
+                            class="bg-surface-container-high border border-outline-variant p-8 relative overflow-hidden flex-1">
+                            <div class="relative z-10">
+                                <h3 class="font-headline-md text-primary mb-4">經典冰淇淋</h3>
+                                <p class="font-body-md text-on-surface-variant mb-6">嚴選在地茶葉與鮮果，每一口都是台灣土地的芬芳。</p>
+                                <img class="w-full h-48 object-cover rounded shadow-md mb-4"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv1pJNJKGnVEI9fF1lEZLkdpQqYxB_6GgOHV0t3kjnr0HAyx4Tb8uy3rJBXmR6SP0LQITeld3ofCTFWZ5wA278TIkmYJkTFQP0PknV2wmGBli4YSh25Zkt5CNs6_dXJMZ2KqGOYpCKfhrYToZyVvbCD66gmtS4o2MxMPTXwF1Vvh-_rC7lcC5Vw_rVpM-q4aZq6bt3qgUm-FFf824XbxEamoByjty-6raEvktMT6lkX5PvFnE15y24VGrgmeCsjTO4LX8eodrHY0g9" />
+                                <button onclick="switchPage('menu')"
+                                    class="font-label-caps text-primary border-b border-primary pb-1">查看所有口味</button>
+                            </div>
+                            <div class="absolute -right-8 -bottom-8 opacity-5">
+                                <span class="material-symbols-outlined text-[160px]">icecream</span>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-surface-container-highest border border-outline-variant p-8 flex-1 flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-headline-md text-primary mb-2">伴手禮珍藏</h3>
+                                <p class="font-body-md text-on-surface-variant">精緻如藝術品的包裝，裝載著最道地的土鳳梨酥。</p>
+                            </div>
+                            <div class="mt-6 flex items-end justify-between">
+                                <div class="w-32 h-32 border border-outline-variant p-1">
+                                    <img class="w-full h-full object-cover"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTSVV2kCnfMcrj1oWQMQNEDE0795cPimSdlIc4RR5-KfH8raoeGTc1rQZ4Nn8bpO5eWX38pXJOcOqSIdUFRRS1AzIHGOR1wlpIt1KPb_sK6MRtY6Eqy_d_OMMwdxvGhPBZofkxemQZxzixNkdJU64n1kUgiEzpsgXLCmccHPC_0ZolvNt6s1St4GX6l95-4eRrrVqwXicc_rn5irOVKxfxkVK8NiS-IqQi-WgbDHp_LZgWCcQvX1IBEY8egQRBJFdHayPQaAZN_BYo" />
+                                </div>
+                                <span class="material-symbols-outlined text-primary text-4xl">inventory_2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Quote / Philosophy Section -->
+            <section class="bg-surface-container-low py-section-gap">
+                <div class="max-w-[800px] mx-auto text-center px-6">
+                    <span class="material-symbols-outlined text-primary text-5xl mb-6">format_quote</span>
+                    <h3 class="font-headline-md text-on-surface italic leading-relaxed mb-8">
+                        「我們不只是在販售甜點，而是在重溫一段被遺忘的建築記憶，將歷史的苦澀轉化為舌尖的甘甜。」
+                    </h3>
+                    <div class="w-16 h-1 bg-secondary mx-auto mb-6"></div>
+                    <p class="font-label-caps text-on-surface-variant uppercase tracking-widest">日出團隊 · 宮原眼科</p>
+                </div>
+            </section>
+            <!-- Chef's recommendation (from miyahara.html) -->
+            <section class="max-w-[1200px] mx-auto px-6 py-section-gap">
+                <div class="flex justify-between items-end mb-12">
+                    <div>
+                        <span class="font-label-caps text-secondary mb-2 block uppercase tracking-widest">Crafted with
+                            Care</span>
+                        <h2 class="font-headline-lg text-primary">主廚推薦</h2>
+                    </div>
+                    <div class="flex gap-4">
+                        <button
+                            class="w-12 h-12 border border-outline flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </button>
+                        <button
+                            class="w-12 h-12 border border-outline flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                    <div class="group">
+                        <div class="aspect-[4/5] mb-6 overflow-hidden border border-outline-variant p-2 bg-white">
+                            <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh-n5DQJaoX8fxcaZRTeh8uyP1q_ymQpQU4EitU1Wy4t6TRYP9RYpKG5_Do8IyJWPaPp5_G6hQfq3q1MJ2C9wwGoElnXbLa4Ti6id4UsjnCu89QQDVrfwvrmQru6NeNdNiDn46RpAqfrXf5P3_cAMdXd7ZCJSuyd-nCtkkyOFJzn4NIGe1ipuLsMHMCT_rX5jhjj5JfxJ075bXrntKkyDDUKaZsPoOmecnO4OWsmoB3nFtDnO7PAtYvMfJwqJgEGYpiAs_rpKHbF4X" />
+                        </div>
+                        <h4 class="font-headline-md text-xl mb-2">極品黑巧克力蛋糕</h4>
+                        <span class="text-primary font-bold">NT$ 280</span>
+                    </div>
+                    <div class="group">
+                        <div class="aspect-[4/5] mb-6 overflow-hidden border border-outline-variant p-2 bg-white">
+                            <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCB_jr74NdQJGghbgzzG4V4DLpi36XtOEpBRccSN3-mmzWLc6Be_kBoXUUhmmoGnnVVTtHZ2bWhTXrF9IGIVGmbZCvPZuZWT3G__7UjWu3uiRpMQfBaeAtvwgvFEMkkZ-QJE-ZS0f7D-_LeoKVwyiyhHXnzYCkHXuld8gjedt18P2618R2Xrpb7vDlrgcEnxTD_UJXGvVITe6CB_LKxTxMm8jzwuaGSjl8Um4vro-5khB9o3Ftp1xlouzUUsrh80iFJgO6gbGgGSIj3" />
+                        </div>
+                        <h4 class="font-headline-md text-xl mb-2">宮原特調水果茶</h4>
+                        <span class="text-primary font-bold">NT$ 220</span>
+                    </div>
+                    <div class="group">
+                        <div class="aspect-[4/5] mb-6 overflow-hidden border border-outline-variant p-2 bg-white">
+                            <img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuApckiGEhbWlLGjrsVIu8QC-zC4VYUmiqwUeS8vQmxZllYzbKbhV9bT6cILvB6WEsbRF39B6scUeLAtgNtMel0HGN1pX3RN_nd8LvQ71J9PyOY0pcwfgmhH1WL4JKl4VvU_UN3D7xQGbxx6D0qs38UtDVf1HIb24bzmRfgwEtuli-NEmHT4ewYxafslQaiQTlwHqYtWM0iojh8bdncikwlkGiHAvgW0UHRtsaQBG14MZKIiUO76rMoZmNPjJcZ6GZWUshzpX2lqA057" />
+                        </div>
+                        <h4 class="font-headline-md text-xl mb-2">手作法式馬卡龍</h4>
+                        <span class="text-primary font-bold">NT$ 450 / 盒</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: MENU -->
+        <div id="page-menu" class="smooth-transition section-hidden">
+            <!-- Hero Section -->
+            <section class="max-w-[1200px] mx-auto px-6 mb-section-gap">
+                <div class="relative h-[500px] overflow-hidden rounded-xl">
+                    <img class="w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4D3ZJDU1a4XCgj9KmmI0vKt2cJ3UBhqvfMm4SDlLTiMS3AuLXRDEFDd0oDOPYRR-4Fem_ZRd2Ob7Rso5U05E4ahROswRdRLY0xANfYaI-xH_2tf4fEJ98Kk8ijgNEVxXUugHCKcPaWUm2Nq5aKlTjtYykMipaoIjslY_kgObbu-AuS0xoq-gYHhKR_QVjv9p_C0fYOq1uJJxbbVfOVDDGKzn30UciOb89JranABwPe3kosCxRNeUqojWExpLCBwlaqpMsrYzRuBpk" />
+                    <div class="absolute inset-0 bg-black/40 flex flex-col justify-end p-12">
+                        <h2 class="text-white font-headline-lg mb-4">絕味藝術，味蕾的博物館</h2>
+                        <p class="text-white/90 max-w-2xl font-body-lg">穿越時光，走進昔日的眼科醫院，品味由在地食材與百年技藝交織而成的極致甜品。</p>
+                    </div>
+                </div>
+            </section>
+            <!-- Category: Ice Cream -->
+            <section class="max-w-[1200px] mx-auto px-6 mb-section-gap">
+                <div class="flex items-center justify-between mb-12">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-1 bg-primary"></div>
+                        <h3 class="font-headline-md text-primary uppercase">宮原冰淇淋</h3>
+                    </div>
+                    <span class="font-label-caps text-tertiary tracking-widest">ICE CREAM COLLECTION</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="group cursor-pointer">
+                        <div class="relative aspect-square mb-6 overflow-hidden border border-outline/20 p-2">
+                            <div class="absolute top-0 left-0 w-4 h-4 border-t border-l border-secondary"></div>
+                            <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-secondary"></div>
+                            <div class="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-secondary"></div>
+                            <div class="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-secondary"></div>
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtmgg3XkAhyJvLTBWgjBgEGWwutq9dl9YIveoUGdTgOB0lWmzuenXE-8bnu8RQK850zWobf8MCNEKmufrrkbzbso5oSq2QFQebNJpK9wqXvQpv90CmmxxI3kDHQ-ekpyD2Nf51Rh_-54mPICT1MtqKBGEPFTG06d_gZ6QxGBa2G9-2RxhUzzNiKWaXdGTophgQK_fJzWC6VWmC6yjgiOPiZmk_yMieWnh-3t8AEzi5u-5qYcsG_aNXujjJGCsZf3ZpL-lq-oindVRf" />
+                        </div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-headline-md text-xl text-on-surface">80%煙燻烏干達</h4>
+                            <span class="font-body-md text-primary font-bold">NT$ 240</span>
+                        </div>
+                        <p class="font-body-md text-on-surface-variant text-sm">精選80%烏干達苦甜巧克力，質地細膩，入口即化。</p>
+                    </div>
+                    <div class="group cursor-pointer">
+                        <div class="relative aspect-square mb-6 overflow-hidden border border-outline/20 p-2">
+                            <div class="absolute top-0 left-0 w-4 h-4 border-t border-l border-secondary"></div>
+                            <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-secondary"></div>
+                            <div class="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-secondary"></div>
+                            <div class="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-secondary"></div>
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-6nZDpBkvhSPoLzP8OL-TjG11lAx-VdYRbHjfyJFz4eQVilCJ6utn7WV-tTkXXlGqqE0kaqWbgEj0zSS50NGuLwmZdo5lWePFO1WrIRDY8TOUKvbkfns4BJgCRNmd5DXG_yNZrrZ3J8LXLDEypc0aM4m0QaBGI7Lu7gNsX1nRXmFl6wyI1FQsGMFw1j_NdaVxiHjZs3Aisg3NLG_dhDEhKHJtWvBFlLGjNFyQzEfpbVet5qMe7j84lPJMQQ2cMYYU-jsW5gbBEaN-" />
+                        </div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-headline-md text-xl text-on-surface">熱帶鳳梨</h4>
+                            <span class="font-body-md text-primary font-bold">NT$ 220</span>
+                        </div>
+                        <p class="font-body-md text-on-surface-variant text-sm">選用台中在地土鳳梨，酸甜適中，完整保留果肉纖維感。</p>
+                    </div>
+                    <div class="group cursor-pointer">
+                        <div class="relative aspect-square mb-6 overflow-hidden border border-outline/20 p-2">
+                            <div class="absolute top-0 left-0 w-4 h-4 border-t border-l border-secondary"></div>
+                            <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-secondary"></div>
+                            <div class="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-secondary"></div>
+                            <div class="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-secondary"></div>
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0UlQQRhh6uLpkbTRMXe70HB0wL7yu5UPLz5enYAv_bgzY9EKs13Md5tNNC7h82ebZt4vxeyPamSv6HDh8xqOT8BLOhkKi-O5GVRl37GVMbGSBBKmDJ2pDMbqF0nG2nBCz-WwILY0ENgUJcMGJq0qVQpo5QchyF9hvNgKpHRYFbJuMVO5yRvoJo29c-zZSGl5LIeM_e2Qj59Fkfan2a8Uc-4X3wQvTnNPcO_nHiR2XLCqgTd57JAmqGRfTe1XWWNGypZYZpLwZ-gSg" />
+                        </div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="font-headline-md text-xl text-on-surface">思念總在分手後</h4>
+                            <span class="font-body-md text-primary font-bold">NT$ 220</span>
+                        </div>
+                        <p class="font-body-md text-on-surface-variant text-sm">高山烏龍的冷冽茶韻，轉化為冰爽的乳香，餘韻悠長。</p>
+                    </div>
+                </div>
+            </section>
+            <!-- Category: Chocolate & Pastries (from menu.html missing part) -->
+            <section class="max-w-[1200px] mx-auto px-6 mb-section-gap">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <div class="lg:col-span-5">
+                        <div class="flex items-center gap-4 mb-8">
+                            <h3 class="font-headline-md text-primary uppercase">珍藏巧克力</h3>
+                            <div class="flex-grow h-[1px] bg-outline/30"></div>
+                        </div>
+                        <div class="space-y-10">
+                            <div class="flex gap-6 items-center border-b border-outline/10 pb-6 group">
+                                <img class="w-24 h-24 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV8VrHrCi9PB6x_WgsvMtuRgEXqczpq4gq_wqhq2NA84RG7Pxs27PjGBKoR2WlSUIogHdlQlcJmxZd3fHi6YkmfvCV-XDPGCYR6-FcSrKkeIMP1L9jbetTNnOoJe8IqB4yozTzacNWPNWJTzFigFnRtsNSwboCWfxTPW13-FqjJ4at-h7j3GPQ0J-6XtvS7jDns742XUfuHXPw3vMjB52pkzVG0foHKzTnjziXDCDEX8YVgxRAvzI-aLNWTlyf9PvlGTGuyA_phBQG" />
+                                <div class="flex-grow">
+                                    <div class="flex justify-between">
+                                        <h5 class="font-headline-md text-lg">金箔松露巧克力</h5>
+                                        <span class="text-primary font-bold">NT$ 120/pcs</span>
+                                    </div>
+                                    <p class="text-sm text-on-surface-variant mt-1">奢華金箔點綴，法芙娜黑巧克力的醇厚。</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 items-center border-b border-outline/10 pb-6 group">
+                                <img class="w-24 h-24 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAukXP6sJ3UREyWM26JmJaCylZ7MPb7Yvj1mUCHNgEXXysovj4amR8NEwDFaYS3hjIaZIP-e9oPKkW2bUmaV3cm2XpZmj7ud7gCHzcZlIDwDoVTeFeeXVY-nEBIBkRupmY-XR0_kUcP9fFAiObZXqJo2AaE4pPlmfmujcqdN5iI-5XSIquj_jzDidLP4NWjnlKLivR3bakvMMkIfssamMpDBIAielqThi_kSZzXP96cWULaD3KsrXLUetPdXziKtNHQ0R_BqZ4bNQWm" />
+                                <div class="flex-grow">
+                                    <div class="flex justify-between">
+                                        <h5 class="font-headline-md text-lg">玫瑰藏心磚</h5>
+                                        <span class="text-primary font-bold">NT$ 480/box</span>
+                                    </div>
+                                    <p class="text-sm text-on-surface-variant mt-1">手工低溫烘乾有機玫瑰花瓣。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 bg-surface-container/50 p-10 rounded-xl border border-secondary/20">
+                        <div class="flex items-center gap-4 mb-8">
+                            <h3 class="font-headline-md text-primary uppercase">名產糕點</h3>
+                            <span class="font-label-caps text-xs text-tertiary tracking-[0.2em] uppercase">Signature
+                                Pastries</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="relative">
+                                <div class="overflow-hidden mb-4 h-48 rounded-lg shadow-sm">
+                                    <img class="w-full h-full object-cover"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmwv4FAiECjvTQkZhdnzO5wgKzslyNmECGdQDhzjDF1h3o0CpMh0cfXScBCek81WyFmSaGZ9tECt20-j2pxLX1d-PhUCpt339V8OKWQncO1Gvv6-RmUyACAgew3toSOBkXipGMOVpKcgdMbQe2KiwrjbgzBYHO1wPFAcPBqEV_KJLo89VYJ6gO-oyKjzNg8M0uxOreV9OTjp1D4t43upCcv9v5ne2LZohWX20p6-AlMOJd-vMkR9mN2wiEM9ssTWHn-tIDPuJCLMP2" />
+                                </div>
+                                <h5 class="font-headline-md text-lg mb-1">土鳳梨酥禮盒</h5>
+                                <div class="flex justify-between items-center border-t border-secondary/30 pt-2">
+                                    <span class="font-label-caps text-xs">12入裝</span>
+                                    <span class="text-primary font-bold">NT$ 450</span>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <div class="overflow-hidden mb-4 h-48 rounded-lg shadow-sm">
+                                    <img class="w-full h-full object-cover"
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0pfW0pxBCqdiGwyWLo7ZPeJ2JZ1oNfVibNjjBtjHDadzDXqB5aM3ojSBN80bR_AVCdu74UTwafK2YXtg_acbOhK8yXDhI2WFW7SaJJ-u_BW6YjSbTV-FEBK5xwARASrx2AnTZG33csSqVGi_FK4aZq1ckZrkEDjihil8xj0yfN1KdS-hzZGTz0hNrK2VYqAIAWGFskj7Gb_oVSiNekzlFoYL2q63VaSnpovE8LlcxmYZTnGhCPwqlaMJvr06uGh-_HPszPFL0rNN4" />
+                                </div>
+                                <h5 class="font-headline-md text-lg mb-1">太陽餅 (蜂蜜口味)</h5>
+                                <div class="flex justify-between items-center border-t border-secondary/30 pt-2">
+                                    <span class="font-label-caps text-xs">8入裝</span>
+                                    <span class="text-primary font-bold">NT$ 380</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: STORY -->
+        <div id="page-story" class="smooth-transition section-hidden">
+            <!-- Hero Section -->
+            <section class="relative h-[707px] flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 bg-black/40 z-10"></div>
+                <img alt="Miyahara Interior" class="absolute inset-0 w-full h-full object-cover"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl1stQG1JzNIoVRIw84S7mFXb8jj1fd4A4R3yyIfIM2LNpsfa6hhxnYJgw3iidYPHWlhQFfaoU40LT-QrNb-bsYxKLVACEbL8NF8wwcz6TL-yUbw3T7gSrWyHepttyJp9dVEBnyHnKo9DEo4my4vBvRdWifIe860njQ-yC6voZMhZek3jA5t9LJvCuZeZG72O5ukl5SEIXjMwDsiL7hMkfKR1ZX2z2OkIj_s6Db5AEbsIoBI9S5VitM4j7EeoshMpG9AoPcCbdUdww" />
+                <div class="relative z-20 text-center text-white px-6">
+                    <span class="font-label-caps tracking-[0.3em] mb-4 block uppercase">Historic Revival</span>
+                    <h2 class="font-headline-lg mb-6 max-w-4xl mx-auto leading-tight">穿越時空的文化盛宴<br />老眼科醫院的華麗轉身</h2>
+                    <div class="h-[1px] bg-white/30 max-w-xs mx-auto mb-8"></div>
+                    <p class="font-body-lg max-w-2xl mx-auto opacity-90">
+                        建於1927年的宮原武熊眼科醫院，在日出團隊的悉心雕琢下，重新定義了歷史建築與現代美學的共生可能。
+                    </p>
+                </div>
+            </section>
+            <!-- Architecture Section -->
+            <section class="max-w-[1200px] mx-auto px-6 py-section-gap">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                    <div class="md:col-span-5">
+                        <span
+                            class="font-label-caps text-primary mb-4 block uppercase tracking-widest">Architecture</span>
+                        <h3 class="font-headline-md text-on-surface mb-6">磚瓦間的歷史語彙</h3>
+                        <p class="font-body-md text-on-surface-variant mb-6 leading-relaxed">
+                            保留了原始的紅磚牆與拱形長廊，走進宮原眼科，彷彿進入了一座魔幻的歐式圖書館。巨大的書架直抵天際，裡面裝載的不是古籍，而是日出精心封存的美味回憶。
+                        </p>
+                    </div>
+                    <div class="md:col-span-7 grid grid-cols-2 gap-4">
+                        <div class="pt-12">
+                            <img class="w-full h-96 object-cover shadow-xl rounded-lg"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXMC71rryqMA0Ul5a-yil0z0EdyRKkLDZQXYi762EHZl3VSboTgqKtATSn4z9lvXHB4ce_azKRnwWL-zKGDnTSuPaXtrZGjaV2IizdjQNowqFicITnLnpBSJ5F1yf9TszWYhR3kZAe1RbTJAsZDQ0rH9kV95OBvKIGiBh6D4_F8y1mvssid4VXkk7NQK3MjQ9NVDdLaBKS72iTDZ3pwccbzSXlu7Tb3YmjM_Mfw_fO4fTKUGCq3l4vKvTE10AjtATzSisn3P1-7Pyp" />
+                        </div>
+                        <div class="pb-12">
+                            <img class="w-full h-96 object-cover shadow-xl rounded-lg"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZSZUSp83SI3GUv7W_t5FKAe3gBW5XPLb_7ZuG8RbglV0-U6j74VTctY6ZnVVSzg3hU-lzCrN7PJ6Y25n5gTem2D49XQpyoE30KmNU6miUm0-Ssq5-HZtmnZ7CmKrGXH9YUoB1Z4kkiPEyGdjCk1I1Pv7uz-n0IOmAc16saR65r3x3N8RXLrlSOd3wFUnoqQ03zhzJ4G5egss2PKJiZLiTsQsi_iVY8PQowbbCRHFL0hTLsIJPz8dchFvDINdQn1ia8sCd-3smxve8" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Bento Specialties Grid (from heritage.html) -->
+            <section class="bg-surface-container py-section-gap">
+                <div class="max-w-[1200px] mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <span class="font-label-caps text-primary mb-4 block uppercase tracking-widest">Signature
+                            Specialties</span>
+                        <h3 class="font-headline-md text-on-surface">宮原限定．匠心之作</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div
+                            class="md:col-span-2 group relative overflow-hidden bg-white shadow-sm border border-outline-variant">
+                            <div class="h-96 md:h-full relative overflow-hidden">
+                                <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCThsawwfLcGM2nAKvgYD8683etUl2Wa1sXBUAgDELMd23ZkKrQsiznf7ZV0IRUg7RxunRyQfUGl072qzprUpEHHYLrRHAL_YOHQxGtkjMPHmZg89Rwkzu-CVTQWMYoJEOsxHUIlYXrW2--KhyHe5U7ETN3VB7cg_7mvdfl8BU-Q7B6y9kDZro09SANaYg4ur-tlrzXea6SCsmgUH2H4CaRBUnJWozBk0Hfv5DDpz5X0-D9uvlTlAaa9D8WnnGqkZOFK1I4NYOrMn85" />
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent">
+                                </div>
+                                <div class="absolute bottom-0 left-0 p-8 text-white">
+                                    <h4 class="font-headline-md mb-2">經典巧克力與臺灣茶冰淇淋</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                            class="group bg-white shadow-sm border border-outline-variant p-8 flex flex-col justify-between">
+                            <div>
+                                <span
+                                    class="text-secondary font-bold text-sm tracking-widest mb-4 block uppercase">Pastry
+                                    Art</span>
+                                <h4 class="font-headline-md mb-4 text-on-surface">土鳳梨酥</h4>
+                            </div>
+                            <div class="card-frame overflow-hidden rounded-lg">
+                                <img class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdi_NAwlXT1pg-TyYF2wrcJ1jP1k_ajNSsc6t-bqu7fVQdwZX6OT1q_mZcKftrKDDhcwVP4VFTKEn_K4-IFuA71FhWQbu0eNIdd0tV1QyPAMxgKkerriMBwgyZPT-6ur4KOJhtkSioX-lDKMxrRDw-p-PkVzZ2oj2W7QQUP9yA8gosHY3mDTrDTWkxd2fYT9Soogi0xE1jQYlKlUfikSVnODBOWikAhsGQA_a01x9aEm2pS6odgBurUAk8pVbpQSt3rgT_HoiQxQiW" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="py-section-gap max-w-[1200px] mx-auto px-6">
+                <div class="flex flex-col items-center text-center max-w-3xl mx-auto">
+                    <div class="w-20 h-20 mb-8 border-2 border-primary rotate-45 flex items-center justify-center">
+                        <span class="material-symbols-outlined -rotate-45 text-primary text-4xl">history_edu</span>
+                    </div>
+                    <h3 class="font-headline-md text-on-surface mb-8">日出的初衷：將文化重新裝載</h3>
+                    <p class="font-body-lg text-on-surface-variant mb-12 leading-loose">
+                        「日出」不僅僅是一個糕餅品牌，更是一個文化的轉運站。我們深信，老建築的價值不在於它是古董，而是在於它能與現代人的生活產生對話。
+                    </p>
+                    <button
+                        class="bg-primary text-white font-label-caps px-10 py-4 border border-yellow-600/30 hover:bg-primary-container transition-all flex items-center gap-2">
+                        探索更多故事
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: INFO -->
+        <div id="page-info" class="smooth-transition section-hidden">
+            <section class="max-w-[1200px] mx-auto px-6 py-16">
+                <div class="text-center mb-16">
+                    <span class="font-label-caps text-primary tracking-[0.3em] uppercase mb-4 block">Store
+                        Information</span>
+                    <h2 class="font-headline-lg text-on-surface mb-6 uppercase">店面資訊</h2>
+                    <div class="heritage-divider max-w-xs mx-auto"></div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    <div class="lg:col-span-7 space-y-12">
+                        <div
+                            class="relative rounded-xl overflow-hidden shadow-sm border border-outline-variant aspect-video">
+                            <img class="w-full h-full object-cover grayscale contrast-125 opacity-40"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmExLc8w6QRmQ_onhlbaftHfnnLPWfcwD0WBx4DlW-c9WY27oxHUVL_Ly-EAtiDYPee05DavusQBsINwRSt4TogVV6LmRsdyXfKMcG5E9UmFS1L9auqavcwjoeeEkxak1JAPPJv3WfHxWSMe4AZWxgwgogmxxGcUbG-hXWv3ZwC7-00del1o_Ymtx6BXtOCL2_Rx1uajiAr1hivg-tx54zRnfPO00wo3Hcc7VRPOfynjyrGNfj3m5AS0qTzZp_lk4TdWIDaxPVNqfY" />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div
+                                    class="bg-surface/90 backdrop-blur-sm p-8 border border-primary/20 shadow-xl text-center max-w-sm">
+                                    <span
+                                        class="material-symbols-outlined text-primary text-4xl mb-2">location_on</span>
+                                    <p class="font-headline-md text-primary mb-2">台中市中區中山路20號</p>
+                                    <p class="font-body-md text-on-surface-variant">No. 20, Zhongshan Rd, Central Dist,
+                                        Taichung City</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div
+                                class="p-8 bg-surface-container border border-outline-variant rounded-xl flex flex-col gap-4">
+                                <div class="flex items-center gap-3 text-primary">
+                                    <span class="material-symbols-outlined">call</span>
+                                    <span class="font-label-caps uppercase tracking-widest">電話預約</span>
+                                </div>
+                                <p class="font-headline-md text-on-surface">04-2227-1927</p>
+                            </div>
+                            <div
+                                class="p-8 bg-surface-container border border-outline-variant rounded-xl flex flex-col gap-4">
+                                <div class="flex items-center gap-3 text-primary">
+                                    <span class="material-symbols-outlined">schedule</span>
+                                    <span class="font-label-caps uppercase tracking-widest">營業時間</span>
+                                </div>
+                                <p class="font-body-lg text-on-surface">週一至週日 10:00 - 21:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="lg:col-span-5 bg-surface-container-high p-10 rounded-xl border-2 border-primary/10 relative">
+                        <h3 class="font-headline-md text-primary mb-2">聯絡我們</h3>
+                        <p class="font-body-md text-on-surface-variant mb-8">如果您有任何建議或需求，歡迎與我們聯繫。</p>
+                        <form class="space-y-6">
+                            <div class="space-y-1">
+                                <label class="font-label-caps text-tertiary text-xs uppercase tracking-widest">姓名
+                                    Name</label>
+                                <input
+                                    class="w-full bg-transparent border-b border-outline focus:border-primary outline-none py-2 px-0 transition-all"
+                                    type="text" placeholder="您的稱呼" />
+                            </div>
+                            <div class="space-y-1">
+                                <label class="font-label-caps text-tertiary text-xs uppercase tracking-widest">電子郵件
+                                    Email</label>
+                                <input
+                                    class="w-full bg-transparent border-b border-outline focus:border-primary outline-none py-2 px-0 transition-all"
+                                    type="email" placeholder="your@email.com" />
+                            </div>
+                            <div class="space-y-1">
+                                <label class="font-label-caps text-tertiary text-xs uppercase tracking-widest">訊息內容
+                                    Message</label>
+                                <textarea
+                                    class="w-full bg-transparent border-b border-outline focus:border-primary outline-none py-2 px-0 transition-all resize-none"
+                                    rows="3" placeholder="請輸入您的訊息..."></textarea>
+                            </div>
+                            <button
+                                class="w-full bg-primary text-white py-4 font-label-caps text-sm tracking-[0.2em] rounded-sm hover:bg-primary-container transition-all flex items-center justify-center gap-2 border border-secondary-container/30">
+                                傳送訊息 SEND MESSAGE <span class="material-symbols-outlined text-sm">send</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-stone-100 dark:bg-stone-950 w-full border-t-2 border-yellow-600/30 pt-12 pb-8 mt-12">
+        <div class="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <span
+                    class="font-serif text-lg text-red-800 dark:text-red-500 mb-2 block uppercase tracking-tighter">宮原眼科
+                    MIYAHARA</span>
+                <p class="font-serif text-xs tracking-wider text-stone-600 dark:text-stone-400">© 宮原眼科 MIYAHARA. All
+                    Rights Reserved.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 font-serif text-xs tracking-widest uppercase font-bold">
+                <a class="footer-link text-stone-600 hover:text-red-700 underline underline-offset-8 cursor-pointer"
+                    data-page="home">首頁</a>
+                <a class="footer-link text-stone-600 hover:text-red-700 underline underline-offset-8 cursor-pointer"
+                    data-page="menu">美味菜單</a>
+                <a class="footer-link text-stone-600 hover:text-red-700 underline underline-offset-8 cursor-pointer"
+                    data-page="story">品牌故事</a>
+                <a class="footer-link text-stone-600 hover:text-red-700 underline underline-offset-8 cursor-pointer"
+                    data-page="info">店面資訊</a>
+            </div>
+            <div class="flex gap-4">
+                <span class="material-symbols-outlined text-red-900 dark:text-red-400 cursor-pointer">language</span>
+                <span class="material-symbols-outlined text-red-900 dark:text-red-400 cursor-pointer">location_on</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const pages = ['home', 'menu', 'story', 'info'];
+        const navLinks = document.querySelectorAll('.nav-link, .nav-link-mobile, .footer-link');
+
+        function switchPage(pageId) {
+            // Validate pageId
+            if (!pages.includes(pageId)) return;
+
+            // Hide all pages
+            pages.forEach(p => {
+                const element = document.getElementById('page-' + p);
+                element.classList.replace('section-visible', 'section-hidden');
+            });
+
+            // Show target page
+            const targetElement = document.getElementById('page-' + pageId);
+            targetElement.classList.replace('section-hidden', 'section-visible');
+
+            // Update active link state
+            navLinks.forEach(link => {
+                const isActive = link.dataset.page === pageId;
+                if (link.classList.contains('nav-link')) {
+                    if (isActive) {
+                        link.classList.add('text-yellow-600', 'border-b-2', 'border-yellow-600', 'pb-1');
+                        link.classList.remove('text-red-900');
+                    } else {
+                        link.classList.remove('text-yellow-600', 'border-b-2', 'border-yellow-600', 'pb-1');
+                        link.classList.add('text-red-900');
+                    }
+                } else if (link.classList.contains('footer-link')) {
+                    if (isActive) {
+                        link.classList.add('text-red-700', 'font-black');
+                        link.classList.remove('text-stone-600');
+                    } else {
+                        link.classList.remove('text-red-700', 'font-black');
+                        link.classList.add('text-stone-600');
+                    }
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Handle URL fragment
+            history.pushState(null, null, '#' + pageId);
+
+            // Close mobile menu if open
+            closeMobileMenu();
+        }
+
+        // Add event listeners
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage(link.dataset.page);
+            });
+        });
+
+        // Browser back/forward
+        window.addEventListener('popstate', () => {
+            const hash = window.location.hash.substring(1);
+            if (pages.includes(hash)) {
+                switchPage(hash);
+            } else {
+                switchPage('home');
+            }
+        });
+
+        // Initial load
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.substring(1);
+            if (pages.includes(hash)) {
+                switchPage(hash);
+            }
+        });
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const mobileNavPanel = document.getElementById('mobile-nav-panel');
+        const closeMobileBtn = document.getElementById('close-mobile-menu');
+
+        function openMobileMenu() {
+            mobileNav.classList.remove('hidden');
+            setTimeout(() => {
+                mobileNav.classList.replace('opacity-0', 'opacity-100');
+                mobileNavPanel.classList.remove('-translate-x-full');
+            }, 10);
+        }
+
+        function closeMobileMenu() {
+            mobileNavPanel.classList.add('-translate-x-full');
+            mobileNav.classList.replace('opacity-100', 'opacity-0');
+            setTimeout(() => {
+                mobileNav.classList.add('hidden');
+            }, 300);
+        }
+
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMobileBtn.addEventListener('click', closeMobileMenu);
+        mobileNav.addEventListener('click', (e) => {
+            if (e.target === mobileNav) closeMobileMenu();
+        });
+    </script>
+</body>
+
+</html>
